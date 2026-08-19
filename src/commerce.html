@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Root &amp; Ridge — Farm-Fresh Marketplace</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --forest: #1f3d2b;
+  --forest-dark: #142719;
+  --wheat: #f3ecd8;
+  --paper: #faf7ef;
+  --soil: #6b4423;
+  --gold: #d9a441;
+  --gold-dark: #b8842f;
+  --charcoal: #22201c;
+  --line: rgba(34, 32, 28, 0.12);
+  --radius: 4px;
+  --shadow: 0 12px 30px rgba(20, 39, 25, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Work Sans', sans-serif;
+  background: var(--wheat);
+  color: var(--charcoal);
+  line-height: 1.5;
+}
+
+h1, h2, h3 { font-family: 'Fraunces', serif; margin: 0; }
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+a { color: inherit; }
+
+.hidden { display: none !important; }
+
+/* ─── Top bar ────────────────────────────────────────────────── */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--forest);
+  color: var(--paper);
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 3px solid var(--gold);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.brand__mark {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: -0.01em;
+}
+
+.brand__tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.cart-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--forest-dark);
+  color: var(--paper);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  border: 1px solid rgba(250, 247, 239, 0.15);
+}
+
+.cart-toggle__badge {
+  background: var(--gold);
+  color: var(--forest-dark);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 999px;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.3rem;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(217, 164, 65, 0.6); }
+  100% { box-shadow: 0 0 0 10px rgba(217, 164, 65, 0); }
+}
+.cart-toggle.pulse { animation: pulse-ring 0.6s ease-out; }
+
+/* ─── Hero ───────────────────────────────────────────────────── */
+
+.hero {
+  padding: 3.5rem 1.5rem 3rem;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(217, 164, 65, 0.18), transparent 55%),
+    var(--forest);
+  color: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__inner {
+  max-width: 860px;
+}
+
+.hero__eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.7rem;
+  color: var(--gold);
+  margin-bottom: 0.9rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.08;
+  max-width: 14ch;
+}
+
+.hero__sub {
+  margin-top: 1rem;
+  max-width: 46ch;
+  color: rgba(250, 247, 239, 0.8);
+  font-size: 1.05rem;
+}
+
+.hero__meta {
+  margin-top: 1.75rem;
+  display: flex;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.hero__meta-item {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: rgba(250, 247, 239, 0.75);
+  border-left: 2px solid var(--gold);
+  padding-left: 0.6rem;
+}
+
+.hero__meta-item strong {
+  display: block;
+  font-family: 'Fraunces', serif;
+  color: var(--paper);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* ─── Market controls ────────────────────────────────────────── */
+
+.market {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+
+.market__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+}
+
+.search-field {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 360px;
+}
+
+.search-field input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border:  1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: 0.95rem;
+  color: var(--charcoal);
+}
+
+.search-field input:focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 1px;
+}
+
+.category-filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.category-filters button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  background: var(--paper);
+  color: var(--soil);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.category-filters button:hover { border-color: var(--gold-dark); }
+
+.category-filters button.is-active {
+  background: var(--forest);
+  color: var(--paper);
+  border-color: var(--forest);
+}
+
+/* ─── Product grid ───────────────────────────────────────────── */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.product-card {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.product-card__stamp {
+  position: absolute;
+  top: -0.6rem;
+  right: 0.9rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--forest-dark);
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transform: rotate(3deg);
+}
+
+.product-card__stamp--organic { background: #7ea373; color: var(--forest-dark); }
+.product-card__stamp--limited { background: var(--soil); color: var(--paper); }
+.product-card__stamp--staple { background: #c9c2a8; color: var(--forest-dark); }
+
+.product-card__art {
+  font-size: 2.6rem;
+  text-align: center;
+  padding: 1.1rem 0 0.6rem;
+}
+
+.product-card__grower {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--soil);
+  margin: 0 0 0.2rem;
+}
+
+.product-card__name {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.product-card__desc {
+  font-size: 0.85rem;
+  color: rgba(34, 32, 28, 0.7);
+  margin: 0 0 0.9rem;
+  flex-grow: 1;
+}
+
+.product-card__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+
+.product-card__price {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--forest);
+}
+
+.product-card__unit {
+  font-size: 0.72rem;
+  color: rgba(34, 32, 28, 0.55);
+}
+
+.btn {
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.btn--add {
+  background: var(--forest);
+  color: var(--paper);
+  transition: background 0.15s ease;
+}
+.btn--add:hover:not(:disabled) { background: var(--forest-dark); }
+.btn--add:disabled { background: var(--line); color: rgba(34,32,28,0.4); cursor: not-allowed; }
+
+.btn--gold {
+  background: var(--gold);
+  color: var(--forest-dark);
+}
+.btn--gold:hover:not(:disabled) { background: var(--gold-dark); }
+.btn--gold:disabled { background: var(--line); color: rgba(34,32,28,0.4); cursor: not-allowed; }
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--soil);
+}
+.empty-state__hint { font-size: 0.85rem; opacity: 0.7; }
+
+/* ─── Cart drawer ────────────────────────────────────────────── */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 39, 25, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 30;
+}
+.overlay.is-visible { opacity: 1; pointer-events: auto; }
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(400px, 92vw);
+  background: var(--paper);
+  z-index: 40;
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -12px 0 30px rgba(0,0,0,0.15);
+}
+.drawer.is-open { transform: translateX(0); }
+
+.drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--forest);
+  color: var(--paper);
+}
+
+.drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+}
+
+.cart-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-line__art { font-size: 1.8rem; }
+.cart-line__info { flex: 1; }
+.cart-line__name { font-weight: 600; margin: 0 0 0.15rem; }
+.cart-line__price {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--soil);
+  margin: 0 0 0.5rem;
+}
+
+.cart-line__stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--wheat);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+}
+.cart-line__stepper button {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--forest);
+  width: 1.2rem;
+}
+.cart-line__stepper span {
+  font-family: 'JetBrains Mono', monospace;
+  min-width: 1.2rem;
+  text-align: center;
+}
+
+.cart-line__remove {
+  color: rgba(34,32,28,0.4);
+  font-size: 0.9rem;
+}
+.cart-line__remove:hover { color: var(--soil); }
+
+.drawer__footer {
+  padding: 1.1rem 1.25rem 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+  color: rgba(34,32,28,0.75);
+}
+.summary-row--total {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--charcoal);
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--line);
+}
+
+.drawer__footer .btn { width: 100%; margin-top: 0.9rem; }
+
+/* ─── Checkout modal ─────────────────────────────────────────── */
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%);
+  width: min(560px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--paper);
+  border-radius: var(--radius);
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+}
+.modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  background: var(--forest);
+  color: var(--paper);
+}
+
+.modal__body { padding: 1.5rem; }
+
+.order-summary__list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.9rem;
+  font-size: 0.88rem;
+}
+.order-summary__list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3rem 0;
+  color: rgba(34,32,28,0.75);
+}
+
+.order-summary__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  padding: 0.25rem 0;
+}
+.order-summary__row--total {
+  font-weight: 700;
+  font-size: 1.05rem;
+  border-top: 1px dashed var(--line);
+  margin-top: 0.4rem;
+  padding-top: 0.5rem;
+}
+
+.checkout-form {
+  margin-top: 1.4rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.field { display: flex; flex-direction: column; gap: 0.3rem; }
+.field label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--soil);
+}
+.field input, .field textarea {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 0.92rem;
+  background: var(--wheat);
+}
+.field input:focus-visible, .field textarea:focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 1px;
+}
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.field-error {
+  font-size: 0.75rem;
+  color: #a5432a;
+  min-height: 1em;
+}
+
+.checkout-form .btn { margin-top: 0.4rem; }
+
+.confirm-step {
+  text-align: center;
+  padding: 1rem 0 0.5rem;
+}
+.confirm-step__badge {
+  font-size: 2.6rem;
+  margin-bottom: 0.6rem;
+}
+.confirm-step__id {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  background: var(--wheat);
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  margin: 0.75rem 0 1.4rem;
+}
+
+@media (max-width: 520px) {
+  .field-row { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__mark">Root &amp; Ridge</span>
+      <span class="brand__tag">Farm to Door</span>
+    </div>
+    <button class="cart-toggle" id="cart-toggle" aria-label="Open basket">
+      🧺 Basket
+      <span class="cart-toggle__badge hidden" id="cart-badge">0</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <div class="hero__inner">
+      <p class="hero__eyebrow">This week's harvest · Ibadan &amp; environs</p>
+      <h1>Produce picked yesterday, priced fairly, delivered today.</h1>
+      <p class="hero__sub">
+        Every listing is tied to the grower who picked it. No middlemen markup,
+        no mystery sourcing — just what came off the farm this week.
+      </p>
+      <div class="hero__meta">
+        <div class="hero__meta-item"><strong>8</strong>growers listed</div>
+        <div class="hero__meta-item"><strong>24h</strong>farm-to-door window</div>
+        <div class="hero__meta-item"><strong>Free</strong>delivery over ₦15,000</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="market">
+    <div class="market__controls">
+      <div class="search-field">
+        <input type="text" id="search-input" placeholder="Search produce or grower…" />
+      </div>
+      <div class="category-filters" id="category-filters">
+        <button type="button" class="is-active" data-category="All">All</button>
+        <button type="button" data-category="Vegetables">Vegetables</button>
+        <button type="button" data-category="Fruits">Fruits</button>
+        <button type="button" data-category="Grains">Grains</button>
+        <button type="button" data-category="Dairy & Eggs">Dairy &amp; Eggs</button>
+      </div>
+    </div>
+
+    <div class="product-grid" id="product-grid"></div>
+  </main>
+
+  <!-- Cart drawer -->
+  <div class="overlay" id="cart-overlay"></div>
+  <aside class="drawer" id="cart-drawer" aria-label="Basket">
+    <div class="drawer__header">
+      <h2>Your Basket</h2>
+      <button id="cart-close" aria-label="Close basket" style="color:inherit;font-size:1.2rem;">✕</button>
+    </div>
+    <div class="drawer__body" id="cart-body"></div>
+    <div class="drawer__footer">
+      <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">₦0</span></div>
+      <div class="summary-row"><span>Delivery</span><span id="cart-delivery">Free</span></div>
+      <div class="summary-row summary-row--total"><span>Total</span><span id="cart-total">₦0</span></div>
+      <button class="btn btn--gold" id="checkout-btn" disabled>Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Checkout modal -->
+  <div class="overlay" id="checkout-overlay"></div>
+  <div class="modal" id="checkout-modal" role="dialog" aria-label="Checkout">
+    <div class="modal__header">
+      <h2>Checkout</h2>
+      <button id="checkout-close" aria-label="Close checkout" style="color:inherit;font-size:1.2rem;">✕</button>
+    </div>
+    <div class="modal__body">
+
+      <div id="checkout-step-form">
+        <div id="order-summary"></div>
+
+        <form class="checkout-form" id="checkout-form" novalidate>
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" name="fullName" autocomplete="name" />
+            <span class="field-error" data-for="fullName"></span>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" />
+            <span class="field-error" data-for="email"></span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="address">Delivery address</label>
+              <input type="text" id="address" name="address" autocomplete="street-address" />
+              <span class="field-error" data-for="address"></span>
+            </div>
+            <div class="field">
+              <label for="city">City</label>
+              <input type="text" id="city" name="city" autocomplete="address-level2" />
+              <span class="field-error" data-for="city"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="note">Delivery note (optional)</label>
+            <textarea id="note" name="note" rows="2"></textarea>
+          </div>
+          <button type="submit" class="btn btn--gold">Place Order</button>
+        </form>
+      </div>
+
+      <div id="checkout-step-confirm" class="confirm-step hidden">
+        <div class="confirm-step__badge">🌾</div>
+        <h3>Order placed</h3>
+        <p>Your grower has been notified and will start packing shortly.</p>
+        <div class="confirm-step__id" id="confirm-order-id"></div>
+        <button class="btn btn--add" id="new-order-btn" style="width:100%;">Continue Shopping</button>
+      </div>
+
+    </div>
+  </div>
+<script>
+"use strict";
+// ─── Domain Types ────────────────────────────────────────────────
+// ─── Mock catalog ────────────────────────────────────────────────
+const CATALOG = [
+    {
+        id: "p-001",
+        name: "Heirloom Tomatoes",
+        grower: "Adeyemi Farms",
+        price: 2500,
+        unit: "per basket",
+        category: "Vegetables",
+        tag: "Fresh Picked",
+        stock: 14,
+        emoji: "🍅",
+        description: "Sun-ripened on the vine, picked within 24 hours of delivery.",
+    },
+    {
+        id: "p-002",
+        name: "Free-Range Eggs",
+        grower: "Ridge Valley Coop",
+        price: 1800,
+        unit: "per dozen",
+        category: "Dairy & Eggs",
+        tag: "Staple",
+        stock: 40,
+        emoji: "🥚",
+        description: "Pasture-raised hens, no cages, no antibiotics.",
+    },
+    {
+        id: "p-003",
+        name: "Ugu Leaves",
+        grower: "Ile-Ogbo Growers",
+        price: 900,
+        unit: "per bunch",
+        category: "Vegetables",
+        tag: "Fresh Picked",
+        stock: 22,
+        emoji: "🥬",
+        description: "Hand-cut fluted pumpkin leaves, delivered same-day.",
+    },
+    {
+        id: "p-004",
+        name: "Golden Plantain",
+        grower: "River Bend Farms",
+        price: 1500,
+        unit: "per bunch",
+        category: "Fruits",
+        tag: "Staple",
+        stock: 30,
+        emoji: "🍌",
+        description: "Naturally ripened, no chemical accelerants.",
+    },
+    {
+        id: "p-005",
+        name: "Ofada Rice",
+        grower: "Ogun Grain Mill",
+        price: 6200,
+        unit: "per 5kg bag",
+        category: "Grains",
+        tag: "Organic",
+        stock: 18,
+        emoji: "🌾",
+        description: "Locally milled, stone-cleaned, unpolished for full nutrition.",
+    },
+    {
+        id: "p-006",
+        name: "Raw Honey",
+        grower: "Highland Apiary",
+        price: 4800,
+        unit: "per 500ml jar",
+        category: "Dairy & Eggs",
+        tag: "Limited",
+        stock: 7,
+        emoji: "🍯",
+        description: "Cold-extracted, unfiltered, from a single wildflower season.",
+    },
+    {
+        id: "p-007",
+        name: "Scotch Bonnet Peppers",
+        grower: "Adeyemi Farms",
+        price: 1200,
+        unit: "per bag",
+        category: "Vegetables",
+        tag: "Fresh Picked",
+        stock: 25,
+        emoji: "🌶️",
+        description: "Bright, sharp heat — picked at peak color.",
+    },
+    {
+        id: "p-008",
+        name: "Pineapple",
+        grower: "River Bend Farms",
+        price: 2000,
+        unit: "each",
+        category: "Fruits",
+        tag: "Fresh Picked",
+        stock: 16,
+        emoji: "🍍",
+        description: "Field-ripened, sweet straight through the core.",
+    },
+];
+
+"use strict";
+// ─── Cart ────────────────────────────────────────────────────────
+const CART_STORAGE_KEY = "root-ridge-cart:v1";
+class Cart {
+    constructor(catalog) {
+        this.catalog = catalog;
+        this.lines = new Map();
+        this.listeners = [];
+        this.restore();
+    }
+    onChange(listener) {
+        this.listeners.push(listener);
+    }
+    notify() {
+        this.persist();
+        for (const listener of this.listeners)
+            listener();
+    }
+    add(productId, quantity = 1) {
+        const product = this.catalog.find((p) => p.id === productId);
+        if (!product)
+            return;
+        const existing = this.lines.get(productId);
+        const nextQty = Math.min((existing?.quantity ?? 0) + quantity, product.stock);
+        this.lines.set(productId, { product, quantity: nextQty });
+        this.notify();
+    }
+    setQuantity(productId, quantity) {
+        const line = this.lines.get(productId);
+        if (!line)
+            return;
+        if (quantity <= 0) {
+            this.lines.delete(productId);
+        }
+        else {
+            const clamped = Math.min(quantity, line.product.stock);
+            this.lines.set(productId, { ...line, quantity: clamped });
+        }
+        this.notify();
+    }
+    remove(productId) {
+        this.lines.delete(productId);
+        this.notify();
+    }
+    clear() {
+        this.lines.clear();
+        this.notify();
+    }
+    getLines() {
+        return Array.from(this.lines.values());
+    }
+    getLineCount() {
+        return this.getLines().reduce((sum, line) => sum + line.quantity, 0);
+    }
+    getSubtotal() {
+        return this.getLines().reduce((sum, line) => sum + line.product.price * line.quantity, 0);
+    }
+    getDeliveryFee() {
+        const subtotal = this.getSubtotal();
+        if (subtotal === 0)
+            return 0;
+        return subtotal >= 15000 ? 0 : 1200;
+    }
+    getTotal() {
+        return this.getSubtotal() + this.getDeliveryFee();
+    }
+    persist() {
+        const serializable = this.getLines().map((line) => ({
+            productId: line.product.id,
+            quantity: line.quantity,
+        }));
+        try {
+            window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(serializable));
+        }
+        catch {
+            // localStorage unavailable — cart still works for this session
+        }
+    }
+    restore() {
+        try {
+            const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+            if (!raw)
+                return;
+            const saved = JSON.parse(raw);
+            for (const entry of saved) {
+                const product = this.catalog.find((p) => p.id === entry.productId);
+                if (product) {
+                    this.lines.set(entry.productId, {
+                        product,
+                        quantity: Math.min(entry.quantity, product.stock),
+                    });
+                }
+            }
+        }
+        catch {
+            // corrupted or missing cart data — start fresh
+        }
+    }
+}
+
+"use strict";
+// ─── Formatting ──────────────────────────────────────────────────
+function formatCurrency(amount) {
+    return `₦${amount.toLocaleString("en-NG")}`;
+}
+// ─── Product Grid ────────────────────────────────────────────────
+function renderProductCard(product) {
+    const outOfStock = product.stock === 0;
+    return `
+    <article class="product-card" data-id="${product.id}">
+      <div class="product-card__stamp product-card__stamp--${slugify(product.tag)}">${product.tag}</div>
+      <div class="product-card__art" aria-hidden="true">${product.emoji}</div>
+      <div class="product-card__body">
+        <p class="product-card__grower">${product.grower}</p>
+        <h3 class="product-card__name">${product.name}</h3>
+        <p class="product-card__desc">${product.description}</p>
+        <div class="product-card__meta">
+          <span class="product-card__price">${formatCurrency(product.price)}</span>
+          <span class="product-card__unit">${product.unit}</span>
+        </div>
+        <button
+          class="btn btn--add"
+          data-action="add-to-cart"
+          data-id="${product.id}"
+          ${outOfStock ? "disabled" : ""}
+        >
+          ${outOfStock ? "Sold Out" : "Add to Basket"}
+        </button>
+      </div>
+    </article>
+  `;
+}
+function slugify(value) {
+    return value.toLowerCase().replace(/\s+/g, "-");
+}
+function renderProductGrid(container, products) {
+    if (products.length === 0) {
+        container.innerHTML = `
+      <div class="empty-state">
+        <p>No produce matches that search.</p>
+        <p class="empty-state__hint">Try a different crop or clear your filters.</p>
+      </div>
+    `;
+        return;
+    }
+    container.innerHTML = products.map(renderProductCard).join("");
+}
+// ─── Cart Drawer ─────────────────────────────────────────────────
+function renderCartLine(line) {
+    return `
+    <div class="cart-line" data-id="${line.product.id}">
+      <div class="cart-line__art" aria-hidden="true">${line.product.emoji}</div>
+      <div class="cart-line__info">
+        <p class="cart-line__name">${line.product.name}</p>
+        <p class="cart-line__price">${formatCurrency(line.product.price)} · ${line.product.unit}</p>
+        <div class="cart-line__stepper">
+          <button data-action="decrement" data-id="${line.product.id}" aria-label="Decrease quantity">−</button>
+          <span>${line.quantity}</span>
+          <button data-action="increment" data-id="${line.product.id}" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <button class="cart-line__remove" data-action="remove" data-id="${line.product.id}" aria-label="Remove ${line.product.name}">✕</button>
+    </div>
+  `;
+}
+function renderCart(cart, elements) {
+    const lines = cart.getLines();
+    elements.badge.textContent = String(cart.getLineCount());
+    elements.badge.classList.toggle("hidden", cart.getLineCount() === 0);
+    if (lines.length === 0) {
+        elements.body.innerHTML = `
+      <div class="empty-state">
+        <p>Your basket is empty.</p>
+        <p class="empty-state__hint">Add produce from the market to get started.</p>
+      </div>
+    `;
+    }
+    else {
+        elements.body.innerHTML = lines.map(renderCartLine).join("");
+    }
+    elements.subtotal.textContent = formatCurrency(cart.getSubtotal());
+    const fee = cart.getDeliveryFee();
+    elements.delivery.textContent = fee === 0 ? "Free" : formatCurrency(fee);
+    elements.total.textContent = formatCurrency(cart.getTotal());
+    elements.checkoutBtn.toggleAttribute("disabled", lines.length === 0);
+}
+function validateCheckout(details) {
+    const errors = {};
+    if (details.fullName.trim().length < 2) {
+        errors.fullName = "Enter your full name.";
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email.trim())) {
+        errors.email = "Enter a valid email address.";
+    }
+    if (details.address.trim().length < 6) {
+        errors.address = "Enter a delivery address.";
+    }
+    if (details.city.trim().length < 2) {
+        errors.city = "Enter a city.";
+    }
+    return errors;
+}
+function renderOrderSummary(cart, container) {
+    const lines = cart.getLines();
+    container.innerHTML = `
+    <ul class="order-summary__list">
+      ${lines
+        .map((line) => `
+        <li>
+          <span>${line.quantity} × ${line.product.name}</span>
+          <span>${formatCurrency(line.product.price * line.quantity)}</span>
+        </li>`)
+        .join("")}
+    </ul>
+    <div class="order-summary__row">
+      <span>Subtotal</span>
+      <span>${formatCurrency(cart.getSubtotal())}</span>
+    </div>
+    <div class="order-summary__row">
+      <span>Delivery</span>
+      <span>${cart.getDeliveryFee() === 0
+        ? "Free"
+        : formatCurrency(cart.getDeliveryFee())}</span>
+    </div>
+    <div class="order-summary__row order-summary__row--total">
+      <span>Total</span>
+      <span>${formatCurrency(cart.getTotal())}</span>
+    </div>
+  `;
+}
+
+"use strict";
+// ─── App bootstrap ───────────────────────────────────────────────
+document.addEventListener("DOMContentLoaded", () => {
+    const cart = new Cart(CATALOG);
+    const grid = document.getElementById("product-grid");
+    const searchInput = document.getElementById("search-input");
+    const categoryButtons = Array.from(document.querySelectorAll("[data-category]"));
+    const cartElements = {
+        badge: document.getElementById("cart-badge"),
+        body: document.getElementById("cart-body"),
+        subtotal: document.getElementById("cart-subtotal"),
+        delivery: document.getElementById("cart-delivery"),
+        total: document.getElementById("cart-total"),
+        checkoutBtn: document.getElementById("checkout-btn"),
+    };
+    const cartDrawer = document.getElementById("cart-drawer");
+    const cartOverlay = document.getElementById("cart-overlay");
+    const cartToggle = document.getElementById("cart-toggle");
+    const cartClose = document.getElementById("cart-close");
+    const checkoutModal = document.getElementById("checkout-modal");
+    const checkoutOverlay = document.getElementById("checkout-overlay");
+    const checkoutForm = document.getElementById("checkout-form");
+    const checkoutClose = document.getElementById("checkout-close");
+    const orderSummaryEl = document.getElementById("order-summary");
+    const checkoutStepForm = document.getElementById("checkout-step-form");
+    const checkoutStepConfirm = document.getElementById("checkout-step-confirm");
+    const confirmOrderId = document.getElementById("confirm-order-id");
+    const newOrderBtn = document.getElementById("new-order-btn");
+    // ── State ────────────────────────────────────────────────────
+    let activeCategory = "All";
+    let searchTerm = "";
+    function getFilteredProducts() {
+        return CATALOG.filter((p) => {
+            const matchesCategory = activeCategory === "All" || p.category === activeCategory;
+            const matchesSearch = searchTerm.trim() === "" ||
+                p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                p.grower.toLowerCase().includes(searchTerm.toLowerCase());
+            return matchesCategory && matchesSearch;
+        });
+    }
+    function refreshGrid() {
+        renderProductGrid(grid, getFilteredProducts());
+    }
+    function refreshCart() {
+        renderCart(cart, cartElements);
+    }
+    cart.onChange(refreshCart);
+    refreshGrid();
+    refreshCart();
+    // ── Filtering & search ──────────────────────────────────────
+    searchInput.addEventListener("input", () => {
+        searchTerm = searchInput.value;
+        refreshGrid();
+    });
+    for (const btn of categoryButtons) {
+        btn.addEventListener("click", () => {
+            const category = btn.dataset.category;
+            activeCategory = category;
+            for (const b of categoryButtons)
+                b.classList.remove("is-active");
+            btn.classList.add("is-active");
+            refreshGrid();
+        });
+    }
+    // ── Product grid actions (add to cart) ──────────────────────
+    grid.addEventListener("click", (event) => {
+        const target = event.target;
+        const button = target.closest('[data-action="add-to-cart"]');
+        if (!button || !button.dataset.id)
+            return;
+        cart.add(button.dataset.id, 1);
+        pulseCartToggle();
+    });
+    function pulseCartToggle() {
+        cartToggle.classList.remove("pulse");
+        // force reflow so the animation can restart
+        void cartToggle.offsetWidth;
+        cartToggle.classList.add("pulse");
+    }
+    // ── Cart drawer actions ──────────────────────────────────────
+    cartElements.body.addEventListener("click", (event) => {
+        const target = event.target;
+        const button = target.closest("button[data-action]");
+        if (!button || !button.dataset.id)
+            return;
+        const id = button.dataset.id;
+        const action = button.dataset.action;
+        const line = cart.getLines().find((l) => l.product.id === id);
+        if (action === "increment" && line) {
+            cart.setQuantity(id, line.quantity + 1);
+        }
+        else if (action === "decrement" && line) {
+            cart.setQuantity(id, line.quantity - 1);
+        }
+        else if (action === "remove") {
+            cart.remove(id);
+        }
+    });
+    function openCart() {
+        cartDrawer.classList.add("is-open");
+        cartOverlay.classList.add("is-visible");
+    }
+    function closeCart() {
+        cartDrawer.classList.remove("is-open");
+        cartOverlay.classList.remove("is-visible");
+    }
+    cartToggle.addEventListener("click", openCart);
+    cartClose.addEventListener("click", closeCart);
+    cartOverlay.addEventListener("click", closeCart);
+    // ── Checkout flow ─────────────────────────────────────────────
+    function openCheckout() {
+        if (cart.getLines().length === 0)
+            return;
+        renderOrderSummary(cart, orderSummaryEl);
+        checkoutStepForm.classList.remove("hidden");
+        checkoutStepConfirm.classList.add("hidden");
+        checkoutModal.classList.add("is-open");
+        checkoutOverlay.classList.add("is-visible");
+        closeCart();
+    }
+    function closeCheckout() {
+        checkoutModal.classList.remove("is-open");
+        checkoutOverlay.classList.remove("is-visible");
+    }
+    cartElements.checkoutBtn.addEventListener("click", openCheckout);
+    checkoutClose.addEventListener("click", closeCheckout);
+    checkoutOverlay.addEventListener("click", closeCheckout);
+    function clearFieldErrors() {
+        for (const el of Array.from(checkoutForm.querySelectorAll(".field-error"))) {
+            el.textContent = "";
+        }
+    }
+    function showFieldErrors(errors) {
+        clearFieldErrors();
+        for (const [field, message] of Object.entries(errors)) {
+            const el = checkoutForm.querySelector(`.field-error[data-for="${field}"]`);
+            if (el)
+                el.textContent = message;
+        }
+    }
+    checkoutForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(checkoutForm);
+        const details = {
+            fullName: String(formData.get("fullName") ?? ""),
+            email: String(formData.get("email") ?? ""),
+            address: String(formData.get("address") ?? ""),
+            city: String(formData.get("city") ?? ""),
+            note: String(formData.get("note") ?? ""),
+        };
+        const errors = validateCheckout(details);
+        if (Object.keys(errors).length > 0) {
+            showFieldErrors(errors);
+            return;
+        }
+        const orderId = generateOrderId();
+        confirmOrderId.textContent = orderId;
+        checkoutStepForm.classList.add("hidden");
+        checkoutStepConfirm.classList.remove("hidden");
+        cart.clear();
+        checkoutForm.reset();
+    });
+    newOrderBtn.addEventListener("click", () => {
+        closeCheckout();
+    });
+    function generateOrderId() {
+        const random = Math.floor(1000 + Math.random() * 9000);
+        return `RR-${new Date().getFullYear()}-${random}`;
+    }
+    // ── Escape key closes any open overlay ──────────────────────
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            closeCheckout();
+            closeCart();
+        }
+    });
+});
+
+</script>
+</body>
+</html>
