@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Crate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="logo">URBAN<span class="logo-accent">CRATE</span></span>
+      <button id="cart-toggle" class="cart-toggle" aria-label="Open cart">
+        Cart <span id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="hero-eyebrow">New season drop</p>
+    <h1 class="hero-title">Gear built for<br />the daily commute.</h1>
+    <p class="hero-sub">Ten pieces. No filler. Everything here restocks slowly on purpose.</p>
+  </section>
+
+  <main class="store-main">
+    <div class="controls-bar">
+      <div id="category-filters" class="category-filters"></div>
+      <div class="right-controls">
+        <input id="search-input" type="search" placeholder="Search products…" class="search-input" />
+        <select id="sort-select" class="sort-select">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="name-asc">Name: A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="product-grid" class="product-grid"></div>
+  </main>
+
+  <!-- Cart slide-out panel -->
+  <div id="cart-overlay" class="cart-overlay"></div>
+  <aside id="cart-panel" class="cart-panel">
+    <div class="cart-header">
+      <h2>Your cart</h2>
+      <button id="cart-close" class="cart-close" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-subtotal-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <button id="checkout-btn" class="checkout-btn" disabled>Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Checkout modal -->
+  <div id="checkout-modal" class="checkout-modal">
+    <div class="checkout-box">
+      <h2>Delivery details</h2>
+      <div id="checkout-errors" class="checkout-errors" hidden></div>
+      <form id="checkout-form">
+        <label for="checkout-name">Full name</label>
+        <input id="checkout-name" type="text" placeholder="Jordan Lee" />
+
+        <label for="checkout-email">Email</label>
+        <input id="checkout-email" type="email" placeholder="jordan@example.com" />
+
+        <label for="checkout-address">Delivery address</label>
+        <input id="checkout-address" type="text" placeholder="14 Ridgeline Ave, Ibadan" />
+
+        <div class="checkout-actions">
+          <button type="button" id="checkout-cancel" class="checkout-cancel">Cancel</button>
+          <button type="submit" class="checkout-submit">Place order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="order-confirmation" class="order-confirmation"></div>
+
+  <footer class="site-footer">
+    <p>Built as a TypeScript learning project — a small state machine dressed as a storefront.</p>
+  </footer>
+
+  <script src="dist/app.js"></script>
+</body>
+</html>
