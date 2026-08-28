@@ -104,31 +104,23 @@ function reverseStatus(order) {
 const orderList = document.getElementById("order-list");
 orderList?.addEventListener("click", (event) => {
     const target = event.target;
-    if (!target.classList.contains("btn-1")) {
-    }
-    else if (!target.classList.contains("btn-2")) {
-    }
-    else {
-        return;
-    }
     const id = target.dataset.id;
     if (!id)
         return;
     const order = checkRepo.findById(id);
     if (!order)
         return;
-    const Updated = advanceStatus(order);
-    checkRepo.update(Updated);
-    renderOrder(Updated);
-    const id1 = target.dataset.id1;
-    if (!id1)
-        return;
-    const order1 = checkRepo.findById(id1);
-    if (!order1)
-        return;
-    const Updated1 = reverseStatus(order1);
-    checkRepo.update(Updated1),
-        renderOrder(Updated1);
+    if (target.classList.contains("btn-1")) {
+        const Updated = advanceStatus(order);
+        checkRepo.update(Updated);
+        renderOrder(Updated);
+    }
+    else if (target.classList.contains("btn-2")) {
+        const Updated = reverseStatus(order);
+        checkRepo.update(Updated);
+        renderOrder(Updated);
+    }
+    ;
 });
 function renderOrder(order) {
     const holder = document.getElementById(order.id);

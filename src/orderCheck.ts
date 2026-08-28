@@ -82,8 +82,6 @@ const checkRepo = new Repository<Order>([
 
 
 
-
-
  for (const order of checkRepo.getAll()) { 
 
 switch (order.status.kind) {
@@ -150,31 +148,30 @@ function reverseStatus(order: Order): Order {
   orderList?.addEventListener("click", (event) => {
     const target = event.target as HTMLElement;
 
-    if(!target.classList.contains("btn-1")){
-      }else if(!target.classList.contains("btn-2")){
-      }else{
-        return;
-      }
-
     const id = target.dataset.id;
-    if(!id) return;
 
-    const order = checkRepo.findById(id);
-    if(!order) return;
-    const Updated = advanceStatus(order);
-    checkRepo.update(Updated);
-    renderOrder(Updated);
+     if(!id) return;
 
-    const id1 = target.dataset.id1;
-    if(!id1) return;
+      const order = checkRepo.findById(id);
 
-    const order1 = checkRepo.findById(id1);
-    if(!order1) return;
-    const Updated1 = reverseStatus(order1);
-    checkRepo.update(Updated1),
-    renderOrder(Updated1);
+       if(!order)  return;
 
-   
+    if(target.classList.contains("btn-1")){
+       const Updated = advanceStatus(order);
+        checkRepo.update(Updated);
+       renderOrder(Updated);
+
+      }else if(target.classList.contains("btn-2")){
+         const Updated = reverseStatus(order);
+         checkRepo.update(Updated);
+         renderOrder(Updated);
+      };
+
+    
+  
+
+
+
   }); 
 
 
