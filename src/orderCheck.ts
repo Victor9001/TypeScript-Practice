@@ -28,7 +28,13 @@ class Repository<T extends { id: string }> {
 
   add(item: T){
     this.items.push(item);
-  }
+ } 
+ 
+ update(updatedItems: T): void{
+     const index = this.items.findIndex((item) => item.id === updatedItems.id);
+     if (index === -1) return;
+     this.items[index] = updatedItems;
+ }
 
   findById(id: string): T  | undefined {
     return this.items.find((items) => items.id === id)
@@ -46,7 +52,7 @@ const checkRepo = new Repository<Order>([
          status: { kind: "pending",},
     },
 
-    {
+   /* {
         id: "02",
          customerName: "victor",
          status: { kind: "packed", packedAt: new Date() }
@@ -68,12 +74,13 @@ const checkRepo = new Repository<Order>([
         id: "05",
          customerName: "victor",
          status: { kind: "cancelled", reason: "None." }
-    },
+    },  
+    */
         
-]);
+]); 
 
 
-// console.log(checkRepo.getAll());
+
 
 
 
@@ -98,11 +105,10 @@ switch (order.status.kind) {
 }
 }
 
-
 function advanceStatus(order: Order): Order {
     switch(order.status.kind){
         case "pending":
-            return{...order, status:{kind:  "packed", packedAt: new Date() }};
+            return{...order, status: {kind:  "packed", packedAt: new Date() }};
         case "packed":
             return{...order, status: { kind: "shipped", carrier: "GIGI", trackerNo: "1243", shippedAt: new Date() }};
         case "shipped":
@@ -115,19 +121,81 @@ function advanceStatus(order: Order): Order {
     }
 }
 
-const first = checkRepo.getAll()[0];
-console.log("Before:", first.status);
 
-const next = advanceStatus(first);
-console.log("After calling advanceStatus:", next.status);
-console.log("Did first change too?", first.status);
 
-[10,20,30,40,50]
+function reverseStatus(order: Order): Order {
+  switch (order.status.kind) {
+    case "packed":
+      return{...order, status:{ kind: "pending" }};
+      break;
+    case "shipped":
+      return{...order, status:{ kind: "packed", packedAt: new Date() }};
+      break;
+    case "delivered":
+      return{...order, status:{ kind: "shipped", carrier: "GIGI", trackerNo: "1243", shippedAt: new Date() }};
+      break;
+    case "pending":
+      return order;
+    default:
+      return order;
+  }
+}
 
-const person = { name: "Victor", age: 20 };
-const copy = { ...person };
-console.log(copy);
 
-const updated = { ...person, age: 21 };
-console.log(updated);
-console.log(person);
+
+
+
+ const orderList = document.getElementById("order-list");
+
+  orderList?.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement;
+
+    if(!target.classList.contains("btn-1")){
+      }else if(!target.classList.contains("btn-2")){
+      }else{
+        return;
+      }
+
+    const id = target.dataset.id;
+    if(!id) return;
+
+    const order = checkRepo.findById(id);
+    if(!order) return;
+    const Updated = advanceStatus(order);
+    checkRepo.update(Updated);
+    renderOrder(Updated);
+
+    const id1 = target.dataset.id1;
+    if(!id1) return;
+
+    const order1 = checkRepo.findById(id1);
+    if(!order1) return;
+    const Updated1 = reverseStatus(order1);
+    checkRepo.update(Updated1),
+    renderOrder(Updated1);
+
+   
+  }); 
+
+
+
+
+function renderOrder(order: Order){
+
+  const holder = document.getElementById(order.id);
+  if(!holder) return;
+
+const statusEl = holder.querySelector(".status");
+if(!statusEl) return;
+
+statusEl.textContent = order.status.kind;
+
+}
+
+  for (const order of checkRepo.getAll()){
+    renderOrder(order);
+  }
+
+
+
+  

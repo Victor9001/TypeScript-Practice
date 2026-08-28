@@ -1,82 +1,41 @@
-type orderState = 
-| { kind:"pending" }
-| { kind: "packed"; packedAt: Date}
-| { kind: "shipped"; carrier:string; shippedAt:string; trackerNo:string}
-| { kind: "delivered"; deliveredAt:Date}
-| { kind: "cancelled"; reason:string}
+const number = [10, 20, 30];
+const result = number.findIndex((n) => n === 99);
+console.log(result);
 
-interface order{
-    id: string,
-    customerName: string,
-    status: orderState
-}
 
-class Productive<T extends { id: string }> {
+const numbers = [10, 20, 30];
+numbers[1] = 99;
+console.log(numbers);
+//          ^^^^^^^ the whole array, not numbers[1]
 
-    private items: T[];
+const first = checkRepo.getAll()[0];
+console.log("Before:", first.status);
 
-    constructor(items: T[]){
-         this.items = items
-    }
+const next = advanceStatus(first);
+console.log("After calling advanceStatus:", next.status);
+console.log("Did first change too?", first.status);
 
-    getAll(): T[]{
-       return this.items;
-    }
+console.log("Before update:", checkRepo.getAll()[0].status);
 
-    add(item: T){
-       return this.items.push(item);
-    }
+const updatedFirst = advanceStatus(checkRepo.getAll()[0]);
+checkRepo.update(updatedFirst);
 
-}
+console.log("After update:", checkRepo.getAll()[0].status);
+ renderOrder(checkRepo.getAll()[0]);
 
-const subOrder = new Productive <order>([
-    {
-        id: "01",
-        customerName: "victor",
-        status: { kind:"pending"}
-    },
 
-    {
-        id: "02",
-        customerName: "victor",
-        status: { kind: "packed", packedAt: new Date()}
-    },
 
-    {
-       id: "03",
-        customerName: "victor",
-        status: { kind: "shipped", carrier: "GIGI", shippedAt: "AKURE CAR PARK", trackerNo: "w426r6"} 
-    },
 
-    {
-        id: "04",
-        customerName: "victor",
-        status: { kind: "delivered", deliveredAt: new Date() }
-    },
+ const firstHolder = document.getElementById("01");
+  const firstButton = firstHolder?.querySelector(".btn-1");
 
-    {
-        id: "05",
-        customerName: "victor",
-        status: { kind: "cancelled", reason: " "}
-    }
-])
+  firstButton?.addEventListener("click", () => {
+    
+    const order = checkRepo.findById("01");
+    if(!order) return;
 
-for(const Order of subOrder.getAll()){
-    switch (Order.status.kind) {
-        case "pending":
-            console.log("Order is pending...");
-            break;
-        case "packed":
-            console.log("Order is packed at", Order.status.packedAt);
-            break;
-        case "shipped":
-            console.log("Order shipped", Order.status.carrier,Order.status.shippedAt,Order.status.trackerNo);
-            break;
-        case "delivered":
-            console.log("Order delivered", Order.status.deliveredAt);
-            break;
-        case "cancelled":
-            console.log("Order cancelled", Order.status.reason);
-            break;
-    }
-}
+    const updated = advanceStatus(order);
+    checkRepo.update(updated);
+    renderOrder(updated);
+
+  });
